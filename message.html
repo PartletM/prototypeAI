@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday Boss Lady!</title>
+  <style>
+    html, body {
+      margin: 0; padding: 0; height: 100%;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    body {
+      background-color: #fff0f5;
+      position: relative;
+      z-index: 0;
+      /* Remove background images since replaced by video */
+      background-image: none;
+    }
+
+    /* Full screen background video */
+    #bgVideo {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100vw;
+      height: 100vh;
+      object-fit: contain;
+      z-index: -1; /* behind everything */
+      pointer-events: none; /* clicks pass through */
+      filter: brightness(0.7); /* slight darken for content readability */
+    }
+
+    .floating-text {
+      position: absolute;
+      font-size: 40px;
+      font-weight: bold;
+      color: #d63384;
+      animation: floatText 6s linear infinite;
+      z-index: 10;
+      user-select: none;
+    }
+
+    @keyframes floatText {
+      0% { transform: translate(0, 0); }
+      25% { transform: translate(80vw, 10vh); }
+      50% { transform: translate(50vw, 70vh); }
+      75% { transform: translate(10vw, 40vh); }
+      100% { transform: translate(0, 0); }
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -100px;
+      font-size: 50px;
+      animation: rise 6s linear infinite;
+      z-index: 5;
+      user-select: none;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+    }
+
+    button#exploreBtn {
+      position: relative;
+      z-index: 15;
+      padding: 15px 35px;
+      font-size: 1.25rem;
+      color: white;
+      background-color: #d63384;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: background-color 0.3s ease, transform 0.3s ease;
+      user-select: none;
+      margin: 100px auto 20px auto;
+      display: block;
+    }
+    button#exploreBtn:hover {
+      background-color: #b0256d;
+      transform: scale(1.05);
+    }
+
+    /* Container for the video shown on button click */
+    #videoContainer {
+      position: relative;
+      z-index: 15;
+      width: 320px;
+      height: 180px;
+      margin: 0 auto 40px auto;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.25);
+      display: none; /* hidden initially */
+    }
+    #videoContainer video {
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      display: block;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Background full screen video -->
+  <video id="bgVideo" autoplay muted loop playsinline>
+    <source src="bossvids.mp4" type="video/mp4" />
+    Your browser does not support the video tag.
+  </video>
+
+  <audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-celebration.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="floating-text">🎉 Happy Birthday Boss Lady 🎉</div>
+  <div class="floating-text">🎉 And To the little Boss Lady 🎉</div>
+
+  <!-- Explore More Button -->
+  <button id="exploreBtn">Explore More</button>
+
+  <!-- Container for video shown on button click -->
+  <div id="videoContainer">
+    <video controls muted autoplay loop playsinline>
+      <source src="Millicent.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <script>
+    // Floating text movement for BOTH floating-text divs
+    const texts = document.querySelectorAll('.floating-text');
+    setInterval(() => {
+      texts.forEach(text => {
+        text.style.top = Math.random() * 80 + "vh";
+        text.style.left = Math.random() * 80 + "vw";
+        text.style.color = `hsl(${Math.random() * 360}, 80%, 50%)`;
+      });
+    }, 1000);
+
+    // Balloons
+    function createBalloon() {
+      const balloon = document.createElement("div");
+      balloon.classList.add("balloon");
+      balloon.textContent = "🎈";
+      balloon.style.left = Math.random() * 100 + "vw";
+      balloon.style.animationDuration = (Math.random() * 3 + 4) + "s";
+      document.body.appendChild(balloon);
+      setTimeout(() => balloon.remove(), 7000);
+    }
+    setInterval(createBalloon, 300);
+
+    // Confetti
+    function createConfetti() {
+      const confetti = document.createElement("div");
+      confetti.textContent = "🎊";
+      confetti.style.position = "fixed";
+      confetti.style.left = Math.random() * window.innerWidth + "px";
+      confetti.style.top = "-10px";
+      confetti.style.fontSize = Math.random() * 30 + 10 + "px";
+      confetti.style.animation = "fall 3s linear";
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 3000);
+    }
+    const style = document.createElement("style");
+    style.innerHTML = `
+      @keyframes fall {
+        0% { transform: translateY(0); }
+        100% { transform: translateY(100vh); opacity: 0; }
+      }
+    `;
+    document.head.appendChild(style);
+    setInterval(createConfetti, 100);
+
+    // Button click to toggle video display
+    const exploreBtn = document.getElementById('exploreBtn');
+    const videoContainer = document.getElementById('videoContainer');
+
+    exploreBtn.addEventListener('click', () => {
+      if (videoContainer.style.display === 'block') {
+        videoContainer.style.display = 'none';
+        exploreBtn.textContent = 'Explore More';
+      } else {
+        videoContainer.style.display = 'block';
+        exploreBtn.textContent = 'Hide Video';
+      }
+    });
+  </script>
+
+</body>
+</html>
